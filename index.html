@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f5">
+  <meta name="description" content="Explore the latest job opportunities in Nigeria. Applying is free.">
+  <title>Latest Job Opportunities in Nigeria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251d;
+      --muted: #68766d;
+      --green: #17834b;
+      --green-dark: #116b3c;
+      --green-soft: #e8f4ec;
+      --line: #e6ece7;
+      --surface: #fff;
+      --page: #f5f8f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      width: min(100% - 40px, 840px);
+      margin: 0 auto;
+      padding: 48px 0 56px;
+    }
+
+    .site-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 36px;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .mark-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+    }
+
+    .hero {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .count {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border: 1px solid #dce9df;
+      border-radius: 999px;
+      background: #edf5ef;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .job-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .job-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 100px;
+      padding: 19px 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgb(22 48 31 / 3%);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-2px);
+      border-color: #c9decf;
+      box-shadow: 0 8px 20px rgb(22 48 31 / 7%);
+    }
+
+    .job-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .company-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border: 1px solid #e4eee6;
+      border-radius: 12px;
+      background: #f2f8f3;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .company-name {
+      margin: 0 0 2px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .role-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.015em;
+    }
+
+    .apply-button {
+      display: inline-flex;
+      min-height: 42px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .apply-button:hover {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+    }
+
+    .apply-button:focus-visible,
+    .cv-button:focus-visible {
+      outline: 3px solid #91cba5;
+      outline-offset: 3px;
+    }
+
+    .apply-button svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .cv-help {
+      margin-top: 36px;
+      padding: 25px 27px;
+      border: 1px solid #dce9df;
+      border-radius: 16px;
+      background: var(--green-soft);
+    }
+
+    .cv-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .cv-help h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      letter-spacing: -.025em;
+    }
+
+    .cv-help p {
+      margin: 0;
+      color: #53665a;
+      font-size: 14px;
+    }
+
+    .cv-button {
+      display: inline-flex;
+      min-height: 43px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color .18s ease, background .18s ease;
+    }
+
+    .cv-button:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        width: min(100% - 32px, 840px);
+        padding: 29px 0 36px;
+      }
+
+      .site-mark { margin-bottom: 28px; }
+      .hero { margin-bottom: 23px; }
+      .subtitle { font-size: 15px; }
+
+      .job-card {
+        min-height: 88px;
+        gap: 12px;
+        padding: 14px 12px;
+      }
+
+      .job-info { gap: 11px; }
+      .company-mark {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        border-radius: 10px;
+        font-size: 12px;
+      }
+
+      .role-name { font-size: 14px; }
+      .company-name { font-size: 12px; }
+      .apply-button {
+        min-height: 39px;
+        padding: 0 11px;
+        font-size: 13px;
+      }
+
+      .cv-help { margin-top: 26px; padding: 21px 18px; }
+      .cv-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .cv-button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="site-mark" aria-label="Naija Jobs">
+      <span class="mark-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="7" width="16" height="13" rx="2"></rect>
+          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16M10 12v2h4v-2"></path>
+        </svg>
+      </span>
+      Naija Jobs
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Find your next opportunity</p>
+      <h1>Latest Job Opportunities in Nigeria</h1>
+      <div class="hero-row">
+        <p class="subtitle">Applying is free.</p>
+        <span class="count">11 open roles</span>
+      </div>
+    </header>
+
+    <section class="job-list" aria-label="Job opportunities">
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">PP</span>
+          <div><p class="company-name">PalmPay</p><h2 class="role-name">Sales Officer</h2></div>
+        </div>
+        <a class="apply-button" href="https://palmpaylimited.applytojob.com/apply/Phla5zRjb8/Sales-Officer" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">FM</span>
+          <div><p class="company-name">FairMoney</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://apply.workable.com/fairmoney/j/9A6A0510DC/" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">MP</span>
+          <div><p class="company-name">Moniepoint</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://job-boards.eu.greenhouse.io/moniepoint/jobs/5073645101" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">OP</span>
+          <div><p class="company-name">OPay</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://careers.opayweb.com/apply/1e75585c-7711-48c1-8974-3a7d618f8a4c" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">D</span>
+          <div><p class="company-name">Dangote</p><h2 class="role-name">DSR Lagos Mobilization Officer</h2></div>
+        </div>
+        <a class="apply-button" href="https://careers.dangote.com/job/DSR-F-Lagos-Mobilization-Officer-DSR/1380612357/" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">D</span>
+          <div><p class="company-name">Dangote</p><h2 class="role-name">Relationship Officer, Sokoto</h2></div>
+        </div>
+        <a class="apply-button" href="https://careers.dangote.com/job/Head-Office-Lagos-Relationship-Officer%2C-Sokoto-Head/1375008757/" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">D</span>
+          <div><p class="company-name">Dangote</p><h2 class="role-name">Relationship Officer, Yobe</h2></div>
+        </div>
+        <a class="apply-button" href="https://careers.dangote.com/job/Head-Office-Lagos-Relationship-Officer%2C-Yobe-Head/1375013657/" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">J</span>
+          <div><p class="company-name">Jumia</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://job-boards.eu.greenhouse.io/jumia/jobs/5009896101" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">C</span>
+          <div><p class="company-name">Carbon</p><h2 class="role-name">Business Development Officer</h2></div>
+        </div>
+        <a class="apply-button" href="https://careers.getcarbon.co/careers/business-development-officer-lagos-abuja-port-harcourt-owerri-calabar-mpfiqojt" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">R</span>
+          <div><p class="company-name">Renmoney</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://apply.workable.com/renmoney/j/68799F29E8/" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-info">
+          <span class="company-mark" aria-hidden="true">MP</span>
+          <div><p class="company-name">Moniepoint</p><h2 class="role-name">Job Opportunity</h2></div>
+        </div>
+        <a class="apply-button" href="https://moniepoint.com/careers/roles/4166965101" target="_blank" rel="noopener noreferrer">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+      </article>
+    </section>
+
+    <aside class="cv-help" aria-labelledby="cv-title">
+      <div class="cv-inner">
+        <div>
+          <h2 id="cv-title">Need help with your CV?</h2>
+          <p>CV review service ₦1,000. Optional, not required to apply.</p>
+        </div>
+        <a class="cv-button" href="https://paystack.shop/pay/v34ezhhvf7" target="_blank" rel="noopener noreferrer">Get CV Help</a>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
